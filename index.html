@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Titanic Dataset Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="loader-ring"></div>
+      <p>Loading dashboard insights...</p>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-icon">⚓</div>
+          <div>
+            <h2>Titanic</h2>
+            <p>Insight Hub</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#charts">Charts</a>
+          <a href="#footer">About</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Static dashboard for university assessment</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="eyebrow">Data visualization project</p>
+            <h1>Titanic Dataset Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost" id="refreshBtn">Refresh Data</button>
+            <button class="btn dark-toggle" id="themeToggle">🌙</button>
+          </div>
+        </header>
+
+        <section class="hero-card" id="overview">
+          <div>
+            <p class="eyebrow">Interactive analytics</p>
+            <h2>Explore survival patterns and passenger demographics</h2>
+            <p class="hero-text">
+              This static dashboard uses a generated JSON summary from the Titanic dataset to present key passenger insights in a polished, responsive layout.
+            </p>
+          </div>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search dashboard" />
+            <span>🔎</span>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div>
+              <p class="stat-label">Total Records</p>
+              <h3 id="totalRecords">--</h3>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon">💙</div>
+            <div>
+              <p class="stat-label">Survival Rate</p>
+              <h3 id="survivalRate">--</h3>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon">🎂</div>
+            <div>
+              <p class="stat-label">Average Age</p>
+              <h3 id="averageAge">--</h3>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon">🛳️</div>
+            <div>
+              <p class="stat-label">Class Distribution</p>
+              <h3 id="classDistribution">--</h3>
+            </div>
+          </article>
+        </section>
+
+        <section class="charts-section" id="charts">
+          <article class="chart-card">
+            <div class="card-header">
+              <h3>Passenger Class Distribution</h3>
+              <span>Pie chart</span>
+            </div>
+            <canvas id="classChart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="card-header">
+              <h3>Survival Outcome</h3>
+              <span>Doughnut chart</span>
+            </div>
+            <canvas id="survivalChart"></canvas>
+          </article>
+          <article class="chart-card wide">
+            <div class="card-header">
+              <h3>Passenger Classes</h3>
+              <span>Bar chart</span>
+            </div>
+            <canvas id="barChart"></canvas>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer" id="footer">
+      <p>Built with HTML, CSS, JavaScript, Chart.js, and Python analysis</p>
+      <button class="btn ghost" id="printBtn">Print Dashboard</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
